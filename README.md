@@ -106,13 +106,14 @@ This server acts as a bridge, enabling you to use **Claude Code** with Google's 
 1.  **Start the Proxy Server**: Ensure the Gemini proxy server (this application) is running (see step 5 above).
 
 2.  **Configure Claude Code to Use the Proxy**:
-    Set the `ANTHROPIC_BASE_URL` environment variable when running Claude Code:
+    Set the required environment variables when running Claude Code. Variable `ANTHROPIC_BASE_URL` must point to
+    the server, the other can contain dummy values, but must be present, or Claude will not perform the login.
     ```bash
-    ANTHROPIC_BASE_URL=http://localhost:8082 claude
+    ANTHROPIC_AUTH_TOKEN="dummy" ANTHROPIC_API_KEY="" ANTHROPIC_BASE_URL=http://localhost:8082 claude
     ```
     Replace `localhost:8082` if your proxy is running on a different host or port.
 
-3.  **Utilize `CLAUDE.md` for Optimal Gemini Performance (Crucial)**:
+4.  **Utilize `CLAUDE.md` for Optimal Gemini Performance (Crucial)**:
     - This repository includes a `CLAUDE.md` file. This file contains specific instructions and best practices tailored to help **Gemini** effectively understand and respond to **Claude Code's** unique command structure, tool usage patterns, and desired output formats.
     - **Copy `CLAUDE.md` into your project directory**:
       ```bash
